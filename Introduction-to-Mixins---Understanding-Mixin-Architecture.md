@@ -6,8 +6,7 @@ _**This is not a tutorial!** This introduction is not intended as a tutorial, fo
 > 
 > If you already have a comprehensive understanding of bytecode, name binding and franky if you already know your INVOKESPECIAL from your INVOKEVIRTUAL, then feel free to skip to section 4 where mixins themselves are introduced.
 
-1. Thinking with ~~portals~~ mixins - the example case
-------------------------------------------------
+### 1. Thinking with ~~portals~~ mixins - the example case
 In order to be able to think about how mixins work, I will present a canned example. *Note that this example is purely made up for the purposes of demonstration and isn't anything like the namesakes in the real code base!*
 
 In our canned example, we will be looking at a class `EntityPlayer`, whose immediate (and only) superclass is `Entity`. We can represent this in a UML-esque manner like this:
@@ -62,8 +61,7 @@ The underlying reason for this behaviour is that invocations qualified with `sup
 
 Realising the precise nature of these keywords is useful when developing mixins and is the reason for some of the restrictions imposed on mixin classes, more on this later.
 
-2. Through the looking glass
------------------------------------------
+### 2. Through the looking glass
 I avoided using the word *Interface* above to describe the publicly visible members in order to avoid confusion with *actual* java interfaces, since interfaces themselves play a key role in how mixins can be employed.
 
 To see how interfaces affect our interaction with a class, let's look at what happens if we create an interface which contains a few of the methods in our example, and access those methods via the interface.
@@ -94,8 +92,7 @@ There are some useful things to make a note of here:
 > ```
 > You will need to become familiar with bytecode descriptors if you plan to work with *Injectors*.
 
-3. Quack, quack
-----------------------
+### 3. Quack, quack
 The final piece to the puzzle which we are slowly assembling is a useful Java language feature relating to interfaces, namely the fact that you can cast any object reference to any interface and the compiler will happily compile it.
 
 For example, let's say we invent a new interface for objects which can level up, and call it `Leveller`, like this:
@@ -166,8 +163,7 @@ public void method() {
 
 Understanding these aspects of Java and the JVM, let's take a look at mixins themselves.
 
-4. Only ~~you~~ mixins can save mankind
------------------------------------------------------------
+### 4. Only ~~you~~ mixins can save mankind
 So now we know the basic tasks that mixins must achieve in order to allow us to get other objects to quack:
 
 1. Let us apply an interface of our choosing to the **target class** at runtime
@@ -278,9 +274,7 @@ Now when the mixin is applied the new method will also be patched into the **tar
 
 Our patched target class now fully implements all of the declared interfaces and we can see how easy it can be to add a new method to our target class. At the moment our new method doesn't actually do anything, we'll see how we can remedy this in the next section.
 
-5. To light a candle is to cast a Shadow
-------------------------------------------------------
-
+### 5. To light a candle is to cast a Shadow
 So we now have a way to inject new methods into our **target class**, but we will fairly quickly encounter a problem with implementing the body of our freshly-injected method: In an ideal world we'd like our new `setLevel()` implementation to be able to access the `level` variable in `EntityPlayer`, but there's a problem... it can't.
 
 ![Figure 12 - impossible access](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_11.png)
@@ -344,8 +338,7 @@ We would normally declare the shadow method as `abstract` simply to avoid having
 
 **Figure 14 - shadow all the things**
 
-6. Is it a bird? Is it a plane? No it's superclass!
------------------------------------------------------------------
+### 6. Is it a bird? Is it a plane? No it's superclass!
 The final stop on our tour of the basic features of mixins is a brief look at how superclass accesses are handled within mixins. To begin with, we need to first understand why a mixin class is declared with the same superclass as the **target class**.
 
 First let's take a quick look at our current class hierarchy:
@@ -380,12 +373,11 @@ The problem here is that the intermediate class `EntityMoving` has overridden th
 
 As you can see, after the mixin is applied to the target class, the sematics of the `super.onUpdate()` call are updated to be consistent with the **target class** and all is once again well.
 
-7. Wrapping up
----------------------
+### 7. Wrapping up
 
 While this introduction covers the basics of mixins, there are many more aspects of mixin functionality to explore, especially when working in an environment where the **target classes** will be obfuscated before being used in a production environment.
 
-**More mixin topics (coming soon)**
+#### More mixin topics (coming soon)
 
 * [Introduction to Mixins - The Mixin Environment](https://github.com/SpongePowered/Mixin/wiki/Introduction-to-Mixins---The-Mixin-Environment)
 * [Introduction to Mixins - Overwriting Methods](https://github.com/SpongePowered/Mixin/wiki/Introduction-to-Mixins---Overwriting-Methods)
