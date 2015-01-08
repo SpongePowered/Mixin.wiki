@@ -1,1 +1,12 @@
-Welcome to the Mixin wiki!
+Welcome to the Mixin documentation, this is currently a work in progress.
+
+### Topics
+
+* [Introduction to Mixins - Understanding Mixin Architecture](https://github.com/SpongePowered/Mixin/wiki/Introduction-to-Mixins---Understanding-Mixin-Architecture)
+* ~~[Introduction to Mixins - The Mixin Environment](https://github.com/SpongePowered/Mixin/wiki/Introduction-to-Mixins---The-Mixin-Environment)~~ (Not done yet)
+* ~~[Introduction to Mixins - Overwriting Methods](https://github.com/SpongePowered/Mixin/wiki/Introduction-to-Mixins---Overwriting-Methods)~~ (Not done yet)
+* ~~[Resolving Method Signature Conflicts](https://github.com/SpongePowered/Mixin/wiki/Resolving-Method-Signature-Conflicts)~~ (Not done yet)
+* ~~[Obfuscation and Mixins](https://github.com/SpongePowered/Mixin/wiki/Obfuscation-and-Mixins)~~ (Not done yet)
+* ~~[Advanced Mixin Usage - Soft Implementation](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Soft-Implementation)~~ (Not done yet)
+* ~~[Advanced Mixin Usage - Using Injection](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Using-Injection)~~ (Not done yet)
+
