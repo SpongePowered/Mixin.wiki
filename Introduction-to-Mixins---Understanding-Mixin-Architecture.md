@@ -127,7 +127,7 @@ We know from the last section that the method `getLevel()` in `EntityPlayer` **c
 
 In other words, if all we care about is that an object has methods `quack()` and `walk()` then as far as we are concerned it's a `Duck` and don't actually care if it's just a very smart `Pigeon`, as long as it has the methods then it's a `Duck` to us.
 
-If it's still not obvious what's happening here then I suggest [reading the wikipedia article](http://en.wikipedia.org/wiki/Duck_typing) as it covers the concept in detail which is beyond the scope of this introduction.
+If it's still not obvious what's happening here then I suggest [reading the Wikipedia article](http://en.wikipedia.org/wiki/Duck_typing) as it covers the concept in detail which is beyond the scope of this introduction.
 
 So what do we know so far?
 
@@ -199,7 +199,7 @@ That's it! Any interfaces declared on the mixin are applied to the **target clas
 
 **Figure 7 - mixin hierarchy (before application)**
 
-While this diagram represents the actual hierarchy of classes we will create, it is actually more useful (and in some more complex cases, vital) to *realise that a mixin is __not really a class__.* At runtime, the mixin will be applied to the **target class** and so it is much more conducive to good thought processes to thin think of mixins as *existing __within__ the __target class__* instead.
+While this diagram represents the actual hierarchy of classes we will create, it is actually more useful (and in some more complex cases, vital) to *realise that a mixin is __not really a class__.* At runtime, the mixin will be applied to the **target class** and so it is much more conducive to good thought processes to think of mixins as *existing __within__ the __target class__* instead.
 
 After the mixin is applied, the new class hierarchy looks like this:
 
@@ -215,7 +215,7 @@ public void method() {
     // With the mixin applied, this cast succeeds
     LivingThing living = (LivingThing)player;
 
-    // And because the cast suceeded, we can pass our object
+    // And because the cast succeeded, we can pass our object
     // to other things that require a reference to LivingThing
     // such as the method below
     if (this.isAlive(living)) {
@@ -248,7 +248,7 @@ producing the following class hierarchy:
 
 **Figure 9 - class hierarchy (after application)**
 
-Because our mixin class is `abstract`, this code will hapily compile, however any runtime call to the `setLevel()` method will result in an `AbstractMethodError` as described above. We can fix this by defining the `setLevel()` method in the mixin itself:
+Because our mixin class is `abstract`, this code will happily compile, however any runtime call to the `setLevel()` method will result in an `AbstractMethodError` as described above. We can fix this by defining the `setLevel()` method in the mixin itself:
 
 ```java
 @Mixin(EntityPlayer.class)
@@ -332,7 +332,7 @@ public abstract class MixinEntityPlayer
     }
 }
 ```
-We would normally declare the shadow method as `abstract` simply to avoid having to write a method body, however because it is not possible to declare something as both `private` and `abstract` for obvious reasons, we simply declare the the shadow method with an empty body.
+We would normally declare the shadow method as `abstract` simply to avoid having to write a method body, however because it is not possible to declare something as both `private` and `abstract` for obvious reasons, we simply declare the shadow method with an empty body.
 
 ![Figure 14 - shadow all the things](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_13.png)
 
