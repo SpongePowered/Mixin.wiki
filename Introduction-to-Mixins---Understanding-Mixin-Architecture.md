@@ -11,7 +11,7 @@ In order to be able to think about how mixins work, I will present a canned exam
 
 In our canned example, we will be looking at a class `EntityPlayer`, whose immediate (and only) superclass is `Entity`. We can represent this in a UML-esque manner like this:
 
-![Figure 1 - a simple class hierarchy](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_0.png)
+![Figure 1 - a simple class hierarchy](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_0.png)
 
 **Figure 1 - a simple (imaginary) class hierarchy**
 
@@ -19,7 +19,7 @@ In mixin jargon `EntityPlayer` is the **target class**, it is the class which th
 
 To flesh out the example, let's add some imaginary fields and methods to our imaginary example classes:
 
-![Figure 2 - a simple class hierarchy with members](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_1.png)
+![Figure 2 - a simple class hierarchy with members](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_1.png)
 
 **Figure 2 - adding some imaginary fields and methods to our example**
 
@@ -31,7 +31,7 @@ Before working with mixins, it is vital to have a deep understanding of the two 
 
 First let's look at some of the possible invocations and accesses in our imaginary class:
 
-![Figure 3 - some possible field and method accesses](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_2.png)
+![Figure 3 - some possible field and method accesses](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_2.png)
 
 **Figure 3 - some possible field and method accesses**
 
@@ -68,7 +68,7 @@ To see how interfaces affect our interaction with a class, let's look at what ha
 
 Side note: *yes this goes completely off the UML rails but UML is not really useful for representing the concepts here, the __bottom__ of this block diagram is the 'visible surface' of a class from the point of view of any other object, the interface is - in effect - sitting "in front of" the public façade of the class and presenting a subset of it.*
 
-![Figure 4 - a diagram to annoy UML enthusiasts](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_3.png)
+![Figure 4 - a diagram to annoy UML enthusiasts](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_3.png)
 
 **Figure 4 - a diagram to annoy UML enthusiasts**
 
@@ -97,7 +97,7 @@ The final piece to the puzzle which we are slowly assembling is a useful Java la
 
 For example, let's say we invent a new interface for objects which can level up, and call it `Leveller`, like this:
 
-![Figure 5 - the Leveller interface](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_4.png)
+![Figure 5 - the Leveller interface](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_4.png)
 
 **Figure 5 - _what a beautiful day, hey, hey_**
 
@@ -139,7 +139,7 @@ So what do we know so far?
 
 One final thing to consider is what happens when a class *doesn't* implement an interface. Let's add another method to our `Leveller` example interface called `setLevel()`:
 
-![Figure 6 - adding setLevel()](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_5.png)
+![Figure 6 - adding setLevel()](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_5.png)
 
 **Figure 6 - adding setLevel()**
 
@@ -195,7 +195,7 @@ public abstract class MixinEntityPlayer
 ```
 That's it! Any interfaces declared on the mixin are applied to the **target class** when the mixin is processed. Let's take a look at the current class hierarchy:
 
-![Figure 7 - mixin hierarchy (before application)](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_6.png)
+![Figure 7 - mixin hierarchy (before application)](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_6.png)
 
 **Figure 7 - mixin hierarchy (before application)**
 
@@ -203,7 +203,7 @@ While this diagram represents the actual hierarchy of classes we will create, it
 
 After the mixin is applied, the new class hierarchy looks like this:
 
-![Figure 8 - class hierarchy (after application)](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_7.png)
+![Figure 8 - class hierarchy (after application)](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_7.png)
 
 **Figure 8 - class hierarchy (after application)**
 
@@ -244,7 +244,7 @@ public abstract class MixinEntityPlayer
 ```
 producing the following class hierarchy:
 
-![Figure 9 - mixin hierarchy (before application)](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_8.png)
+![Figure 9 - mixin hierarchy (before application)](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_8.png)
 
 **Figure 9 - class hierarchy (after application)**
 
@@ -262,13 +262,13 @@ public abstract class MixinEntityPlayer
     }
 }
 ```
-![Figure 10 - adding a method to the mixin](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_9.png)
+![Figure 10 - adding a method to the mixin](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_9.png)
 
 **Figure 10 - adding a method to the mixin**
 
 Now when the mixin is applied the new method will also be patched into the **target class**:
 
-![Figure 11 - adding a method to the mixin](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_10.png)
+![Figure 11 - adding a method to the mixin](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_10.png)
 
 **Figure 11 - adding a method to the mixin**
 
@@ -277,7 +277,7 @@ Our patched target class now fully implements all of the declared interfaces and
 ### 5. To light a candle is to cast a Shadow
 So we now have a way to inject new methods into our **target class**, but we will fairly quickly encounter a problem with implementing the body of our freshly-injected method: In an ideal world we'd like our new `setLevel()` implementation to be able to access the `level` variable in `EntityPlayer`, but there's a problem... it can't.
 
-![Figure 12 - impossible access](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_11.png)
+![Figure 12 - impossible access](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_11.png)
 
 **Figure 12 - impossible access**
 
@@ -304,7 +304,7 @@ public abstract class MixinEntityPlayer
 ```
 The `@Shadow` annotation creates a "virtual field" in the mixin which mirrors its **target class** counterpart:
 
-![Figure 13 - me and my shadow](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_12.png)
+![Figure 13 - me and my shadow](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_12.png)
 
 **Figure 13 - me and my shadow**
 
@@ -334,7 +334,7 @@ public abstract class MixinEntityPlayer
 ```
 We would normally declare the shadow method as `abstract` simply to avoid having to write a method body, however because it is not possible to declare something as both `private` and `abstract` for obvious reasons, we simply declare the the shadow method with an empty body.
 
-![Figure 14 - shadow all the things](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_13.png)
+![Figure 14 - shadow all the things](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_13.png)
 
 **Figure 14 - shadow all the things**
 
@@ -343,7 +343,7 @@ The final stop on our tour of the basic features of mixins is a brief look at ho
 
 First let's take a quick look at our current class hierarchy:
 
-![Figure 15 - state of play](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_14.png)
+![Figure 15 - state of play](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_14.png)
 
 **Figure 15 - state of play**
 
@@ -353,7 +353,7 @@ When the mixin has the same parent class as the **target class**, this is exactl
 
 Let's assume for a minute that `EntityPlayer` does not inherit directly from `Entity`, but instead an intermediate class `EntityMoving`, the mixin class will still extend directly from `Entity`:
 
-![Figure 16 - expanded hierarchy - this diagram is deliberately wrong!](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_15.png)
+![Figure 16 - expanded hierarchy - this diagram is deliberately wrong!](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_15.png)
 
 **Figure 16 - expanded hierarchy - note: this diagram is deliberately wrong!**
 
@@ -367,7 +367,7 @@ The problem here is that the intermediate class `EntityMoving` has overridden th
 
 > To get technical, the transformer will process all INVOKESPECIAL opcodes in the mixin and analyse the superclass hierarchy of the target class to find the most specialised version of that method. This process is expensive and is only carried out on "detached" mixins (those mixins whose superclass differs from the target class's superclass). To avoid this processing step, it is recommended that mixin classes have the same superclass as their target wherever possible.
 
-![Figure 17 - final hierarchy](http://spongepowered.github.io/img/wiki/mixin/mixin_tut_16.png)
+![Figure 17 - final hierarchy](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_16.png)
 
 **Figure 17 - final hierarchy (mixin applied)**
 
