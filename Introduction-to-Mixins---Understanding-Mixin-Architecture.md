@@ -23,7 +23,7 @@ To flesh out the example, let's add some imaginary fields and methods to our ima
 
 **Figure 2 - adding some imaginary fields and methods to our example**
 
-This representation is chosen deliberately to represent which members represent our class's public surface area, with pubic methods and fields jutting outside of the class body since they are visible to other objects. This "view" that the outside world has of our class is an important concept to keep in mind when working with mixins.
+This representation is chosen deliberately to represent which members represent our class's public surface area, with public methods and fields jutting outside of the class body since they are visible to other objects. This "view" that the outside world has of our class is an important concept to keep in mind when working with mixins.
 
 Notice that the inherited public methods from `Entity` *also* represent part of our class's publicly visible surface area, and the "ghost" methods `getHealth` and `setHealth` which are inherited from the parent class represent this presence in the class's overall external appearance.
 
