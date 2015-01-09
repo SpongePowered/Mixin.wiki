@@ -1,10 +1,10 @@
-Before you start writing mixins, it is important to develop an understanding of the basic concepts that allow them to work. This section gives a brief introduction to these concepts. Even though you may be familiar with all of the information presented here I recommend at least skim reading the first 3 sections as they introduce the example case I will be using to demonstrate how mixins are applied, and some peculiar corners of Java and the JVM which are leveraged heavily in Mixins.
+Before you start writing mixins, it is important to develop an understanding of the basic concepts that allow them to work. This section gives a brief introduction to these concepts. Even though you may be familiar with all of the information presented here I recommend at least skim reading the first 3 sections as they introduce the example case I will be using to demonstrate how mixins are applied, and some peculiar corners of Java and the JVM which are leveraged heavily in mixins.
 
 _**This is not a tutorial!** This introduction is not intended as a tutorial, for more details about mixin implementation consult the mixin example code in the [examples](https://github.com/SpongePowered/Sponge/tree/master/src/example/java/org/spongepowered) in the Sponge repository._
 
 > **NOTE**
 > 
-> If you already have a comprehensive understanding of bytecode, name binding and franky if you already know your INVOKESPECIAL from your INVOKEVIRTUAL, then feel free to skip to section 4 where mixins themselves are introduced.
+> If you already have a comprehensive understanding of bytecode, name binding and frankly if you already know your INVOKESPECIAL from your INVOKEVIRTUAL, then feel free to skip to section 4 where mixins themselves are introduced.
 
 ### 1. Thinking with ~~portals~~ mixins - the example case
 In order to be able to think about how mixins work, I will present a canned example. *Note that this example is purely made up for the purposes of demonstration and isn't anything like the namesakes in the real code base!*
@@ -27,7 +27,7 @@ This representation is chosen deliberately to represent which members represent 
 
 Notice that the inherited public methods from `Entity` *also* represent part of our class's publicly visible surface area, and the "ghost" methods `getHealth` and `setHealth` which are inherited from the parent class represent this presence in the class's overall external appearance.
 
-Before working with mixins, it is vital to have a deep understanding of the two java keywords `this` and `super`. That may seem like an odd statement since anyone who has worked with java for more than five minutes will recognise these keywords and their usage, yet appreciating the subtle implications of both is important if you don't want to go insane when writing mixins.
+Before working with mixins, it is vital to have a deep understanding of the two Java keywords `this` and `super`. That may seem like an odd statement since anyone who has worked with Java for more than five minutes will recognise these keywords and their usage, yet appreciating the subtle implications of both is important if you don't want to go insane when writing mixins.
 
 First let's look at some of the possible invocations and accesses in our imaginary class:
 
@@ -35,7 +35,7 @@ First let's look at some of the possible invocations and accesses in our imagina
 
 **Figure 3 - some possible field and method accesses**
 
-There's nothing particularly controversial about this scenario, `this.level`, `this.update()` and `this.food` all seem pretty standard. On the other hand the calls to `super.health` and `this.health`, and the call to `super.onUpdate()` from `update` are designed to highlight an aspect of the JVM which isn't obvious when writing java code.
+There's nothing particularly controversial about this scenario, `this.level`, `this.update()` and `this.food` all seem pretty standard. On the other hand the calls to `super.health` and `this.health`, and the call to `super.onUpdate()` from `update` are designed to highlight an aspect of the JVM which isn't obvious when writing Java code.
 
 Ask yourself the following questions:
 
@@ -62,7 +62,7 @@ The underlying reason for this behaviour is that invocations qualified with `sup
 Realising the precise nature of these keywords is useful when developing mixins and is the reason for some of the restrictions imposed on mixin classes, more on this later.
 
 ### 2. Through the looking glass
-I avoided using the word *Interface* above to describe the publicly visible members in order to avoid confusion with *actual* java interfaces, since interfaces themselves play a key role in how mixins can be employed.
+I avoided using the word *Interface* above to describe the publicly visible members in order to avoid confusion with *actual* Java interfaces, since interfaces themselves play a key role in how mixins can be employed.
 
 To see how interfaces affect our interaction with a class, let's look at what happens if we create an interface which contains a few of the methods in our example, and access those methods via the interface.
 
@@ -180,7 +180,7 @@ public abstract class MixinEntityPlayer
 
 Yes it really is that simple. Using the `@Mixin` annotation defines this class as a mixin and specifies the **target class** we want to apply it to. Also note that:
 
-* The mixin class is marked with the `abstract` modifier. Whilst this is not a requirement, it helps when using mixins within an IDE because it means the end user cannot write code which tries to instantiate a mixin class, which would lead to an error at runtime. It also removes the requirement (imposed by the java compiler) to implement every method within any declared interfaces, which is one of the main goals of mixins.
+* The mixin class is marked with the `abstract` modifier. Whilst this is not a requirement, it helps when using mixins within an IDE because it means the end user cannot write code which tries to instantiate a mixin class, which would lead to an error at runtime. It also removes the requirement (imposed by the Java compiler) to implement every method within any declared interfaces, which is one of the main goals of mixins.
 
 * The mixin class extends `Entity`, which is the same superclass as our **target class**. This is important in order to preserve the semantics of any **static bindings** which are compiled into our mixin class. More details on this later.
 
@@ -371,7 +371,7 @@ The problem here is that the intermediate class `EntityMoving` has overridden th
 
 **Figure 17 - final hierarchy (mixin applied)**
 
-As you can see, after the mixin is applied to the target class, the sematics of the `super.onUpdate()` call are updated to be consistent with the **target class** and all is once again well.
+As you can see, after the mixin is applied to the target class, the semantics of the `super.onUpdate()` call are updated to be consistent with the **target class** and all is once again well.
 
 ### 7. Wrapping up
 
