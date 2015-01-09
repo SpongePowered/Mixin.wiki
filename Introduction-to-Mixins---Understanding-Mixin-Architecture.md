@@ -127,7 +127,7 @@ We know from the last section that the method `getLevel()` in `EntityPlayer` **c
 
 In other words, if all we care about is that an object has methods `quack()` and `walk()` then as far as we are concerned it's a `Duck` and don't actually care if it's just a very smart `Pigeon`, as long as it has the methods then it's a `Duck` to us.
 
-If it's still not obvious what's happening here then I suggest [reading the wikipaedia article](http://en.wikipedia.org/wiki/Duck_typing) as it covers the concept in detail which is beyond the scope of this introduction.
+If it's still not obvious what's happening here then I suggest [reading the wikipedia article](http://en.wikipedia.org/wiki/Duck_typing) as it covers the concept in detail which is beyond the scope of this introduction.
 
 So what do we know so far?
 
