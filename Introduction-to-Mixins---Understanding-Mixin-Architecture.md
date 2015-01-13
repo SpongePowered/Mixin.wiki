@@ -4,7 +4,7 @@ _**This is not a tutorial!** This introduction is not intended as a tutorial, fo
 
 > **NOTE**
 > 
-> If you already have a comprehensive understanding of bytecode, name binding and frankly if you already know your INVOKESPECIAL from your INVOKEVIRTUAL, then feel free to skip to section 4 where mixins themselves are introduced.
+> If you already have a comprehensive understanding of bytecode, name binding and frankly if you already know your INVOKESPECIAL from your INVOKEVIRTUAL, then feel free to [skip to section 4](https://github.com/SpongePowered/Mixin/wiki/Introduction-to-Mixins---Understanding-Mixin-Architecture#4-only-you-mixins-can-save-mankind) where mixins themselves are introduced.
 
 ### 1. Thinking with ~~portals~~ mixins - the example case
 In order to be able to think about how mixins work, I will present a canned example. *Note that this example is purely made up for the purposes of demonstration and isn't anything like the namesakes in the real code base!*
