@@ -2,27 +2,29 @@ Do I have to remind you by now that **mixins aren't classes**? Hopefully not. Ho
 
 One place where mixins get tricky to work with is when you have mixins being applied to multiple classes which form a class hierarchy. Inter-mixin operability can be a nuisance without helper interfaces allowing you to access mixin-provided fields and methods in superclasses.
 
-As we saw in the earlier sections, in general a mixin is expected to extend either the direct superclass of its **target class** or a superclass within the the **target class**'s hierarchy (up to and including `java.lang.Object`.
+As we saw in the earlier sections, in general a mixin is expected to extend either the direct superclass of its **target class** or a superclass within the the **target class**'s hierarchy (up to and including `java.lang.Object`).
 
 This section covers one of the more technical aspects of mixin implementation, that of validating that a mixin extends from a valid superclass.
 
-#### Mixins and the parallel hierarchy
+#### Mixins and the parallel pseudo-hierarchy
 
 For a typical class hierarchy, we can easily end up with a scenario which looks something like the following, with each mixin inheriting from its target's parent class:
 
 ![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_hier_0.png)
 
-We can easily see from this diagram that the mixins themselves form what appears at first glance to be a hierarchy which mirrors the hierarchy of their targets, however it is important to realise that the mixins themselves **do not**, in fact, form a hierarchy, and are not directly related to one another in any way that transcends the purely conceptual.
+We can easily see from this diagram that the mixins themselves form what appears at first glance to be a hierarchy which mirrors the hierarchy of their targets, however it is important to realise that the mixins themselves **do not**, in fact, form a hierarchy and are not directly related to one another in any way that transcends the purely conceptual.
 
 One benefit of this scenario is that it is extremely easy to validate, we can easily check that a mixin's superclass is valid by simply looking for its superclass in the hierarchy of each target class.
 
-Let's take a look at how we would validate `MixinEntityPlayer`. This mixin targets `EntityPlayer` and extends `EntityLiving`. To perform validation we simply walk up `EntityPlayer`'s superclass hierarchy until we find (or don't find) `EntityLiving`:
+Let's take a look at how we would validate `MixinEntityPlayer`. This mixin targets `EntityPlayer` and extends `EntityLiving`. To perform validation we simply walk up `EntityPlayer`'s superclass hierarchy until we find (or don't find) `EntityLiving`.
 
-We can express this algorithm recursively as follows:
+We can express our naïve validation algorithm in a recursive fashion as follows:
 
 1. If I am the **superclass**, stop and **return true**.
 2. If I am `Object`, stop and **return false**.
 3. Walk up to **my** superclass, then repeat from step 1 and return the result.
+
+Visually, our validation process looks like this:
 
 ![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_hier_1.png)
 
