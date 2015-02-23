@@ -10,3 +10,6 @@ Welcome to the Mixin documentation, this is currently a work in progress.
 * ~~[Advanced Mixin Usage - Soft Implementation](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Soft-Implementation)~~ (Not done yet)
 * ~~[Advanced Mixin Usage - Using Injection](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Using-Injection)~~ (Not done yet)
 
+### Appendices
+
+* [About Hierarchy Validation in Mixins](https://github.com/SpongePowered/Mixin/wiki/About-Hierarchy-Validation-in-Mixins)
