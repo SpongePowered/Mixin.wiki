@@ -1,4 +1,4 @@
-The following table summaries the `Java System Properties` supported by Mixin to enable the various debugging and auditing features:
+The following table summaries the `Java System Properties` supported by Mixin to enable the various debugging and auditing features. Set any property to `true` to enable the option:
 
 <table width="100%">
   <thead>
