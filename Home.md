@@ -13,3 +13,7 @@ Welcome to the Mixin documentation, this is currently a work in progress.
 ### Appendices
 
 * [About Hierarchy Validation in Mixins](https://github.com/SpongePowered/Mixin/wiki/About-Hierarchy-Validation-in-Mixins)
+
+### Reference Pages
+
+* [Mixin Java System Properties](https://github.com/SpongePowered/Mixin/wiki/Mixin-Java-System-Properties)
