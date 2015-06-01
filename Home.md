@@ -17,3 +17,4 @@ Welcome to the Mixin documentation, this is currently a work in progress.
 ### Reference Pages
 
 * [Mixin Java System Properties](https://github.com/SpongePowered/Mixin/wiki/Mixin-Java-System-Properties)
+* [Using the Mixin Annotation Processor](https://github.com/SpongePowered/Mixin/wiki/Using-the-Mixin-Annotation-Processor)
