@@ -36,6 +36,10 @@ The following table summaries the `Java System Properties` supported by Mixin to
       <td valign="top"><p>Enables <i>Interface Implementation Audit Mode</i>. With this mode enabled, the mixin processor will output an audit report for every mixin applied which provides a summary of which interface methods are declared by class methods but <i>are not implemented by the class or any superclasses</i>, in essence which methods will cause an <code>AbstractMethodError</code> to be thrown were they to be invoked.</p><p>The report is generated to <code>standard error (STDERR)</code> output and is also written to flatfiles in the <code>.mixin.out</code> directory under your run directory.</p>
 </td>
     </tr>
+    <tr>
+      <td valign="top"><code>mixin.ignoreConstraints</code></td>
+      <td valign="top">Disables <em>constraint checking</em>, demotes constraint violations from fatal errors to only output a warning. Useful in development or for in-the-wild testing of out-of-band targets.</td>
+    </tr>
   </tbody>
 </table>
 
