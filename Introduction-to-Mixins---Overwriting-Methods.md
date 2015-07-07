@@ -62,7 +62,7 @@ It should be noted early on that **overwrites are not some kind of panacea**, th
 * Overwrites completely eradicate any previous transformations applied to the method. This means that any other mod using a transformer to change the target method will have their changes eradicated. This could cause the other mod, or even the entire game to become unstable.
 * As well as other mods, other mixins which want to overwrite the same method will conflict. The mixin with the highest defined *priority* will win, and only the overwrite from that mixin will actually be present in the target class. If a later mixin tries to overwrite a method from a mixin with a higher priority, a warning is generated.
 * Overwriting more complex methods may lead to the overwrite becoming "out of date". For example if you decide to overwrite a method with a modified version of its original code, it becomes your responsibility to ensure that that code maintains parity with its target in your mixin. You can help yourself do this using [constraints](#3-constraints) (see below).
-* Usiong overwrites may cause premature baldness and a tendency to shout at traffic.
+* Using overwrites may cause premature baldness and a tendency to shout at traffic.
 
 You should thus consider carefully whether to use an overwrite. Some considerations, and places where overwrites are appropriate to use are:
 
