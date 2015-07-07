@@ -61,7 +61,7 @@ It should be noted early on that **overwrites are not some kind of panacea**, th
 
 * Overwrites completely eradicate any previous transformations applied to the method. This means that any other mod using a transformer to change the target method will have their changes eradicated. This could cause the other mod, or even the entire game to become unstable.
 * As well as other mods, other mixins which want to overwrite the same method will conflict. The mixin with the highest defined *priority* will win, and only the overwrite from that mixin will actually be present in the target class. If a later mixin tries to overwrite a method from a mixin with a higher priority, a warning is generated.
-* Overwriting more complex methods may lead to the overwrite becoming "out of date". For example if you decide to overwrite a method with a modified version of its original code, it becomes your responsibility to ensure that that code maintains parity with its target in your mixin. You can help yourself do this using [constraints](#constraints) (see below).
+* Overwriting more complex methods may lead to the overwrite becoming "out of date". For example if you decide to overwrite a method with a modified version of its original code, it becomes your responsibility to ensure that that code maintains parity with its target in your mixin. You can help yourself do this using [constraints](#3-constraints) (see below).
 * Usiong overwrites may cause premature baldness and a tendency to shout at traffic.
 
 You should thus consider carefully whether to use an overwrite. Some considerations, and places where overwrites are appropriate to use are:
@@ -81,7 +81,7 @@ You should thus consider carefully whether to use an overwrite. Some considerati
  * Decorate **all** overwriting methods with comments explaining **why** the overwrite is being used, **who** added it and **when** they did so. Review these comments on an ongoing basis to ensure that overwrites remain necessary and relevant.
  * When using a "copy and modify" approach to overwrites, where the original method body is used as a starting point, **comment changes you make** to the method body. This will make it easier to extract and merge your changes should the target method change.
  * Decorate any overwrites used for prototyping or "to be converted to injectors" as such so that they don't get left in the codebase longer than necessary.
- * Use [constraints](#constraints) to add a level of sanity checking to your overwrites, more details on these are provided in the section below.
+ * Use [constraints](#3-constraints) to add a level of sanity checking to your overwrites, more details on these are provided in the section below.
 
 #### 1.3 That Pesky Obfuscation Boundary
 
@@ -234,7 +234,6 @@ Our new mixin behaviour map looks like this:
 
 ![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_29.png)
 
-<a name="contraints"></a>
 ### 3. Constraints
 
 As mentioned above, overwrite capabilities need to be employed carefully in order to avoid breaking the target application. Whilst applying a strict process to the management of overwrites in your mixin codebase will help a great deal, managing your product "in the wild" can be trickier, especially if users are deploying your product in an unexpected environment, for example with a much later version of the software you are intending to mix into.
