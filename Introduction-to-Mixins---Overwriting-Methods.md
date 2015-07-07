@@ -1,4 +1,4 @@
-Up to this point, the mixin functionality we have covered has been exclusively *additive* in nature, and does not fundamentally alter the target original behaviour of the class. However there are two situations where we may wish to have our mixins alter or replace content in the target class:
+Up to this point, the mixin functionality we have covered has been exclusively *additive* in nature, and does not fundamentally alter the original behaviour of the target class. However there are two situations where we may wish to have our mixins alter or replace content in the target class:
 
 1. We wish to change the behaviour of an existing method.
 2. We wish to define an accessor in the target class which already exists, but whose name may change after it is obfuscated.
