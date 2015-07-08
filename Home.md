@@ -1,18 +1,37 @@
 Welcome to the Mixin documentation, this is currently a work in progress.
 
-### Topics
+<hr />
+<img src="http://eq2.co.uk/minecraft/mixin/easy.png" align="right" alt="Easy Topics" />
+### Introduction Series
+Reading these topics in order is designed to provide an overview of Mixin capabilities, starting with the basics and working up to more complex topics. It is recommended that you read all of these topics before starting to work with mixins.
 
 * [Introduction to Mixins - Understanding Mixin Architecture](https://github.com/SpongePowered/Mixin/wiki/Introduction-to-Mixins---Understanding-Mixin-Architecture)
 * [Introduction to Mixins - The Mixin Environment](https://github.com/SpongePowered/Mixin/wiki/Introduction-to-Mixins---The-Mixin-Environment)
 * [Introduction to Mixins - Obfuscation in Mixins](https://github.com/SpongePowered/Mixin/wiki/Introduction-to-Mixins---Obfuscation-and-Mixins)
 * [Introduction to Mixins - Resolving Method Signature Conflicts](https://github.com/SpongePowered/Mixin/wiki/Introduction-to-Mixins---Resolving-Method-Signature-Conflicts)
 * [Introduction to Mixins - Overwriting Methods](https://github.com/SpongePowered/Mixin/wiki/Introduction-to-Mixins---Overwriting-Methods)
-* ~~[Advanced Mixin Usage - Callback Injectors](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Callback-Injectors)~~ (Not done yet)
 
-### Appendices
+<hr />
+<img src="http://eq2.co.uk/minecraft/mixin/hard.png" align="right" alt="Advanced Topics" />
+### Advanced Series
+Once you know the basics, these topics provide information on more advanced mixin capabilities. You can read these topics in any order.
+
+* ~~[Advanced Mixin Usage - Callback Injectors](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Callback-Injectors)~~ (Not done yet)
+* ~~[Advanced Mixin Usage - Capture Locals](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Capture-Locals)~~ (Not done yet)
+* ~~[Advanced Mixin Usage - ModifyArg and Redirect](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---ModifyArg-and-Redirect)~~ (Not done yet)
+* ~~[Advanced Mixin Usage - Rerouters](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Rerouters)~~ (Not done yet)
+* ~~[Advanced Mixin Usage - Mixin Config Plugins](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Mixin-Config-Plugins)~~ (Not done yet)
+
+<hr />
+<img src="http://eq2.co.uk/minecraft/mixin/medium.png" align="right" alt="Articles" />
+### Articles
+These pages provide additional information and talk about the development and processes within the Mixin library itself, you should read these if you would like a deeper understanding of the "*why*" behind some of Mixin's design and architecture.
 
 * [About Hierarchy Validation in Mixins](https://github.com/SpongePowered/Mixin/wiki/About-Hierarchy-Validation-in-Mixins)
 
+* *More articles to come later*
+
+<hr />
 ### Reference Pages
 
 * [Mixin Java System Properties](https://github.com/SpongePowered/Mixin/wiki/Mixin-Java-System-Properties)
