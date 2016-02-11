@@ -18,7 +18,9 @@ Once you know the basics, these topics provide information on more advanced mixi
 
 * ~~[Advanced Mixin Usage - Callback Injectors](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Callback-Injectors)~~ (Not done yet)
 * ~~[Advanced Mixin Usage - Capture Locals](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Capture-Locals)~~ (Not done yet)
-* ~~[Advanced Mixin Usage - ModifyArg and Redirect](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---ModifyArg-and-Redirect)~~ (Not done yet)
+* ~~[Advanced Mixin Usage - Redirect Injectors](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Redirect-Injectors)~~ (Not done yet)
+* ~~[Advanced Mixin Usage - ModifyArg Injectors](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---ModifyArg-Injectors)~~ (Not done yet)
+* ~~[Advanced Mixin Usage - ModifyVariable Injectors](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---ModifyVariable-Injectors)~~ (Not done yet)
 * ~~[Advanced Mixin Usage - Rerouters](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Rerouters)~~ (Not done yet)
 * ~~[Advanced Mixin Usage - Mixin Config Plugins](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Mixin-Config-Plugins)~~ (Not done yet)
 
@@ -28,11 +30,12 @@ Once you know the basics, these topics provide information on more advanced mixi
 These pages provide additional information and talk about the development and processes within the Mixin library itself, you should read these if you would like a deeper understanding of the "*why*" behind some of Mixin's design and architecture.
 
 * [About Hierarchy Validation in Mixins](https://github.com/SpongePowered/Mixin/wiki/About-Hierarchy-Validation-in-Mixins)
-
+* ~~[Injector Idioms](https://github.com/SpongePowered/Mixin/wiki/Injector-Idioms)~~
 * *More articles to come later*
 
 <hr />
 ### Reference Pages
 
 * [Mixin Java System Properties](https://github.com/SpongePowered/Mixin/wiki/Mixin-Java-System-Properties)
+* ~~[Injection Point Reference](https://github.com/SpongePowered/Mixin/wiki/Injection-Point-Reference)~~ (Not done yet)
 * ~~[Using the Mixin Annotation Processor](https://github.com/SpongePowered/Mixin/wiki/Using-the-Mixin-Annotation-Processor)~~ (Not done yet)
