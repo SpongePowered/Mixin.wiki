@@ -2,7 +2,7 @@ So now that we understand the [basic features of mixins](https://github.com/Spon
 
 #### How mixins do their thing
 
-As I mentioned in the previous [article](https://github.com/SpongePowered/Mixin/wiki/Introduction-to-Mixins---Understanding-Mixin-Architecture/), it's best to keep in mind that to most intents and purposes **mixins are not classes** in the strictest sense and are not classloaded at runtime, but rather the raw bytecode is parsed using [ASM](http://asm.ow2.org/)'s Tree API. This approach generates a node-based view of the underlying bytecode which is can then be merged into the target classes by the mixin transformer.
+As I mentioned in the previous [article](https://github.com/SpongePowered/Mixin/wiki/Introduction-to-Mixins---Understanding-Mixin-Architecture/), it's best to keep in mind that to most intents and purposes **mixins are not classes** in the strictest sense and are not classloaded at runtime, but rather the raw bytecode is parsed using [ASM](http://asm.ow2.org/)'s Tree API. This approach generates a node-based view of the underlying bytecode which can then be merged into the target classes by the mixin transformer.
 
 Mixins themselves are pumped through the transformer chain independently of regular classes, this is to allow any remapping transformers to do their work prior to the mixin being combined with its target class. It is important that the mixin transformer itself is *downstream* of any remapping transformers for this reason, this is handled internally by inserting proxy transfomers in the transformer chain.
 
