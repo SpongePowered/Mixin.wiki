@@ -78,7 +78,7 @@ There are some useful things to make a note of here:
 
 * We also made no changes to either class except for declaring that it `implements LivingThing`. In fact, if Java didn't require us to include the `implements` clause then this program structure would be allowed with no changes to the program at all. What this tells us is that if we can somehow sneakily insert the `implements` clause onto a target class, then provided the methods in our interface exist we will be able to invoke them on the target class.
 
-> <a name="nb1"><sup>1</sup></a> A method's **signature** is it's set of parameters *and its return type*. For example for the method:
+> <a name="nb1"><sup>1</sup></a> A method's **signature** is its set of parameters *and its return type*. For example for the method:
 > ```java
 > public ThingType getThingAtLocation(double scale, int x, int y, int z, boolean squash) {
 > ```
@@ -117,7 +117,7 @@ public void method() {
     int level = lev.getLevel();
 } 
 ```
-We know from the last section that the method `getLevel()` in `EntityPlayer` **can** happily implement the interface with no changes, but the fact that the `implements` clause doesn't explicitly declare the interface causes the cast to fail at runtime. If we can somehow apply the `implements` cause at runtime, then we finally have a viable way of implementing *duck typing* in Java using interfaces.
+We know from the last section that the method `getLevel()` in `EntityPlayer` **can** happily implement the interface with no changes, but the fact that the `implements` clause doesn't explicitly declare the interface causes the cast to fail at runtime. If we can somehow apply the `implements` clause at runtime, then we finally have a viable way of implementing *duck typing* in Java using interfaces.
 
 > "implementing **what**?"<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- you, probably
 
