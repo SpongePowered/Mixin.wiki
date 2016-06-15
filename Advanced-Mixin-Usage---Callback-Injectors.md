@@ -175,7 +175,7 @@ Looking at the code which would be injected by our `setPos` example from above, 
  * flag to "true" in the injector annotation
  */
 @Inject(method = "setPos", at = @At("HEAD"), cancellable = true)
-protected void onSetPos(CallbackInfo ci, int x, int y) {
+protected void onSetPos(int x, int y, CallbackInfo ci) {
     // Check whether setting position to origin and do some custom logic
     if (x == 0 && y == 0) {
         // Some custom logic
@@ -235,7 +235,7 @@ Let's assume we want to write an injector which only places a callback at the fi
 
 ```java
 @Inject(method = "setPos", at = @At(value = "RETURN", ordinal = 0))
-protected void onResetPos(CallbackInfo ci, int x, int y) {
+protected void onResetPos(int x, int y, CallbackInfo ci) {
     // handler logic
 }
 ```
@@ -261,7 +261,7 @@ Before we go any further, there are some key things which should be understood a
 
 * Since they are effectively queries, Injection Points **may return no results**. For example, imagine that in the example above we had specified `RETURN` as our query with an `ordinal` value of `2`. Since there are only two RETURN opcodes in the method, the Injection Point will match no opcodes. You can specify acceptable upper and lower limits for injections using constraints.
 
-* Whilst Injection Points are **deterministic for a given method**, this does not remove the maintence burden when injecting into **a changing codebase**. With the exception of `HEAD` (which always matches the same point), all injection points - especially those using `ordinal` offsets or with other parameterised settings - should be checked when the target codebase changes in order to ensure that they remain correct.
+* Whilst Injection Points are **deterministic for a given method**, this does not remove the maintenance burden when injecting into **a changing codebase**. With the exception of `HEAD` (which always matches the same point), all injection points - especially those using `ordinal` offsets or with other parameterised settings - should be checked when the target codebase changes in order to ensure that they remain correct.
 
 * Defining more complex injection points (more on this below) is one of the few places in Mixin where you will have to *get your hands dirty* and take a look at the bytecode of a **target method** itself. This is often necessary so you can pick the most suitable opcode for your injection, a good disassembler will help you immensely here.
 
@@ -383,7 +383,7 @@ It should be noted that the `at` parameter of an `@Inject` annotation is actuall
 
 When specifying the target `method` for an injector, appending an asterisk (`*`) the method name directs the mixin processor to match all methods with the specified name, regardless of their signature. This allows a single injector to target multiple methods.
 
-Using this syntax makes it impossible to capture method arguments, since the method arguments will vary from method to method. However it makes oberserver-type injections trivial. For example, consider the following injection:
+Using this syntax makes it impossible to capture method arguments, since the method arguments will vary from method to method. However it makes observer-type injections trivial. For example, consider the following injection:
 
 ```java
 @Inject(method = "<init>*", at = @At("RETURN"))
@@ -396,7 +396,7 @@ This injector injects a callback into all constructors in the class. This is use
 
 Wildcard targets can be used with any method name, however if a wildcard matches methods with both `void` return types and non-`void` return types, then the injection will fail with an error because a `CallbackInfoReturnable` is required for the non-void targets.
 
-### 7. Considerations and Limitiations for Callback Injectors
+### 7. Considerations and Limitations for Callback Injectors
 
 #### 7.1 Injecting into constructors
 
