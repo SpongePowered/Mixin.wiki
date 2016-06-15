@@ -144,7 +144,7 @@ As we can see, no implementation of `getID` is required in the mixin, since the 
 
 Now that the method is no longer implemented, any consumer will cause an `AbstractMethodError` to be raised if they try to call the method.
 
-There is a way to fix this using functionality we aready know about:
+There is a way to fix this using functionality we already know about:
 
 * __Overwrite the method with a copy of the original method__
  This might seem like the most obvious, and it's certainly the simplest approach. As we know, omitting the `@Overwrite` annotation will cause the overwrite to *not* be obfuscated. This means that in our dev environment (where the method and field names are not obfuscated) the method will simply overwrite the existing method in the target:
