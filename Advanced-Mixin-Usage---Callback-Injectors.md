@@ -15,7 +15,7 @@ If you've read the Introduction Series, you know how to leverage the Mixin proce
 
 Before we go into too much detail, let's introduce our case study example. The following diagram shows a schematic view of some code in an extremely simple class `Flard`:
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_00.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_00.png)
 
 The class `Flard` contains:
 
@@ -29,7 +29,7 @@ The internal behaviour of `Flard` is that whenever a property is mutated, the se
 
 Let's consider the flow of execution when the `setPos` setter is called from some external code:
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_01.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_01.png)
 
 Nothing unusual is happening here, the arrows show exactly what we would expect to happen given the code listings.
 
@@ -41,7 +41,7 @@ So how do we add custom logic to the method without overwriting it?
 
 Answer: *tell the method to invoke some custom of our own custom code!*
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/invoke.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/invoke.png)
 
 #### 1.2 Who you gonna call? On Update!
 
@@ -53,7 +53,7 @@ We will name our new **handler** method for this example `onUpdate`, since we wi
 
 So let's assume that our first step is to add our new **handler** method `onUpdate` into the target class using a mixin. In our example the **handler** method simply invokes `foo` on some singleton observer object, imaginatively named `Observer`:
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_02.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_02.png)
 
 Well this is great and everything, but our new method is basically going to just sit there and do nothing at this point, so let's look at how we do the actual *injecting* part of Injectors:
 
@@ -61,7 +61,7 @@ Well this is great and everything, but our new method is basically going to just
 
 The first thing we need to be able to do before we start is identify parts of the target method. Let's decorate the `update()` method with markers which show some of the areas we are able to easily identify:
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_03.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_03.png)
 
 The markers indicate parts of the method's anatomy:
 
@@ -74,7 +74,7 @@ There are other points in a method that we will be able to identify but for now 
 
 We're now ready to connect the dots. We will start by decorating our `onUpdate` **handler** method with an Injector declaration:
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_04.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_04.png)
 
 As you can see, the `@Inject` annotation needs two pieces of information: the **method** to inject into and the point **at** which to do so. In code, this looks like this:
 
@@ -88,7 +88,7 @@ protected void onUpdate() {
 
 When the mixin processor applies the mixin method, it sees the `@Inject` annotation and generates code in the **target** method to invoke the **handler** method:
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_05.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_05.png)
 
 The injected callback to our **handler** function is shown here in purple. Unlike an overwrite, the original behaviour of the **target** method is untouched, and our **handler** method simply receives a callback at the start of the method.
 
@@ -146,7 +146,7 @@ protected void onSetPos(int x, int y, CallbackInfo ci) {
 
 Notice that we still include the `CallbackInfo` argument. The code injected into `setPos` now looks like this, notice that the call is passing the `x` and `y` arguments when calling our **handler** method `onSetPos`:
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_06.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_06.png)
 
 The method arguments and callbackinfo together provide **context** for the injection, and allow you to alter the behaviour of your handler accordingly. For example:
 
@@ -195,7 +195,7 @@ protected void onSetPos(int x, int y, CallbackInfo ci) {
 
 In the above code, the **handler** checks whether the position is being set to `(0, 0)` and performs some custom logic instead, marking the callback as **cancelled** to cause the target method (`setPos`) to **return immediately after the injection**. We can see how his works by looking at the code injected into `setPos`, which looks like this:
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_07.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_07.png)
 
 As you can see, marking the injection as cancellable causes the mixin processor to inject code which checks whether the `CallbackInfo` was marked as cancelled, and return immediately if so.
 
@@ -223,11 +223,11 @@ The mixin processor will always inject the callback *immediately prior to* the m
 
 Let's take a look at an example:
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_08.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_08.png)
 
 In this example we have modified the `setPos` method and added some extra logic with an explicit return in the middle of the method. In addition to the *implicit* return at the end of the method this means there are now *two* RETURN opcodes in the method body. When we tag the injection points in the method we see that this is reflected in the injection points identified by `RETURN`:
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_09.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_09.png)
 
 In order to differentiate the identified opcodes, each opcode identified by the injection point is tagged with a number starting at zero, this opcode index is known as the **ordinal** and is a zero-based index.
 
@@ -311,15 +311,15 @@ So far, we have only considered injecting into a target method which returns `vo
 
 As you can imagine, this is incredibly useful when injecting into getters or when **Short Circuiting** a method with an inject at `HEAD`. Let's take a look at an example method which returns a value:
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_10.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_10.png)
 
 The `getPos` method is a typical *getter* method in that its method body simply returns the value of a protected field. Let's add a mixin which injects at `HEAD` and returns a defaulted value if the field is `null`:
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_11.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_11.png)
 
 The injector first merges our **handler method** into the target class, next it injects code into the **target method** to handle the cancellation.
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_12.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_12.png)
 
 Note how the injected code differs from the `void`-type short-circuit code shown above. This time the injector returns the value we set in the `CallbackInfoReturnable` if the callback is cancelled. Our mixin code looks like this
 
@@ -348,11 +348,11 @@ You would be forgiven for thinking that, since it seems like the logical deducti
 
 The value is temporarily stored in the method's *argument stack*, you can think of these as temporary, invisible variables which store values as the JVM manipulates them. What this means from a practical perspective is that `HEAD` and `RETURN` are actually separate places in the method!
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_13.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_13.png)
 
 Since we know that a `RETURN` opcode must return a value, we know that the value is available for us to access whenever we inject at `RETURN`. The injection processor handles this situation and "captures" the return value into the CallbackInfo passed to our handler:
 
-![](https://raw.githubusercontent.com/SpongePowered/Mixin/initphase/docs/images/flard_14.png)
+![](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/flard_14.png)
 
 This approach has a number of benefits:
 
