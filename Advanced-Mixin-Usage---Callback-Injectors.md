@@ -404,7 +404,7 @@ Now constructors in java code are fairly straightforward and impose three simple
 
 1. you must call `super` before any other code
 2. you must initialise any `final` fields.
-3. as a corollary to point 1, you cannot invoke an instance method inline the the `super` call, any calls made here must be static
+3. as a corollary to point 1, you cannot invoke an instance method inline in the `super` call, any calls made here must be static
 
 However at the *bytecode* level constructors are much more delicate. Since a compiled `<init>` method represents a mish-mash of the original constructor code, any field initialisers for the class (duplicated in all constructors), and in some cases synthetic (compiler-generated) code as well (for example in `Enum` constructors). Because of their nature, they represent a minefield for bytecode-level transformations.
 
