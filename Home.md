@@ -2,7 +2,9 @@ Welcome to the Mixin documentation, this is currently a work in progress.
 
 <hr />
 <img src="http://eq2.co.uk/minecraft/mixin/easy.png" align="right" alt="Easy Topics" />
+
 ### Introduction Series
+
 Reading these topics in order is designed to provide an overview of Mixin capabilities, starting with the basics and working up to more complex topics. It is recommended that you read all of these topics before starting to work with mixins.
 
 * [Introduction to Mixins - Understanding Mixin Architecture](https://github.com/SpongePowered/Mixin/wiki/Introduction-to-Mixins---Understanding-Mixin-Architecture)
@@ -13,7 +15,9 @@ Reading these topics in order is designed to provide an overview of Mixin capabi
 
 <hr />
 <img src="http://eq2.co.uk/minecraft/mixin/hard.png" align="right" alt="Advanced Topics" />
+
 ### Advanced Series
+
 Once you know the basics, these topics provide information on more advanced mixin capabilities. You can read these topics in any order.
 
 * [Advanced Mixin Usage - Callback Injectors](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Callback-Injectors)
@@ -27,7 +31,9 @@ Once you know the basics, these topics provide information on more advanced mixi
 
 <hr />
 <img src="http://eq2.co.uk/minecraft/mixin/medium.png" align="right" alt="Articles" />
+
 ### Articles
+
 These pages provide additional information and talk about the development and processes within the Mixin library itself, you should read these if you would like a deeper understanding of the "*why*" behind some of Mixin's design and architecture.
 
 * [About Hierarchy Validation in Mixins](https://github.com/SpongePowered/Mixin/wiki/About-Hierarchy-Validation-in-Mixins)
@@ -35,6 +41,7 @@ These pages provide additional information and talk about the development and pr
 * *More articles to come later*
 
 <hr />
+
 ### Reference Pages
 
 * [Mixin Java System Properties](https://github.com/SpongePowered/Mixin/wiki/Mixin-Java-System-Properties)
