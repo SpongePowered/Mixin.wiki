@@ -86,7 +86,7 @@ There are some useful things to make a note of here:
 > ```
 > (double,int,int,int,boolean)com.mypackage.ThingType
 > ```
-> note that we put the parameters in parentheses and the return type on the end. In practice to save space, [a more compact syntax is used](http://www.murrayc.com/learning/java/java_classfileformat.shtml#TypeDescriptors) and in bytecode the above signature would look like this:
+> note that we put the parameters in parentheses and the return type on the end. In practice to save space, [a more compact syntax is used](https://www.murrayc.com/permalink/1998/03/13/the-java-class-file-format/#TypeDescriptors) and in bytecode the above signature would look like this:
 > ```
 > (DIIIZ)Lcom/mypackage/ThingType;
 > ```
