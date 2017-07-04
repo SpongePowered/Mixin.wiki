@@ -13,7 +13,9 @@ The following table summaries the `Java System Properties` supported by Mixin to
     </tr>
     <tr>
       <td valign="top"><code>mixin.debug.export</code></td>
-      <td valign="top">The <code>export</code> debug option causes the mixin processor to emit post-mixin bytecode to disk for all mixin targets. The bytecode data are output to a typical package/class structure under the <code>.mixin.out</code> directory under your run directory.</td>
+      <td valign="top">The <code>export</code> debug option causes the mixin processor to emit post-mixin bytecode to disk for all mixin targets. The bytecode data are output to a typical package/class structure under the <code>.mixin.out</code> directory under your run directory.
+</br> Having the fernflower jar on your runtime classpath will also cause these class files to be decompiled.
+</td>
     </tr>
     <tr>
       <td valign="top"><code>mixin.debug.verify</code></td>
