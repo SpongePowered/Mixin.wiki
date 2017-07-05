@@ -37,6 +37,7 @@ Once you know the basics, these topics provide information on more advanced mixi
 These pages provide additional information and talk about the development and processes within the Mixin library itself, you should read these if you would like a deeper understanding of the "*why*" behind some of Mixin's design and architecture.
 
 * [About Hierarchy Validation in Mixins](https://github.com/SpongePowered/Mixin/wiki/About-Hierarchy-Validation-in-Mixins)
+* [PSA: Forward Compatibility Features in Mixin](https://github.com/SpongePowered/Mixin/wiki/PSA-Forward-Compatibility-Features-in-Mixin)
 * ~~[Injector Idioms](https://github.com/SpongePowered/Mixin/wiki/Injector-Idioms)~~
 * *More articles to come later*
 
