@@ -46,5 +46,5 @@ These pages provide additional information and talk about the development and pr
 ### Reference Pages
 
 * [Mixin Java System Properties](https://github.com/SpongePowered/Mixin/wiki/Mixin-Java-System-Properties)
-* ~~[Injection Point Reference](https://github.com/SpongePowered/Mixin/wiki/Injection-Point-Reference)~~ (Not done yet)
+* [Injection Point Reference](https://github.com/SpongePowered/Mixin/wiki/Injection-Point-Reference)
 * ~~[Using the Mixin Annotation Processor](https://github.com/SpongePowered/Mixin/wiki/Using-the-Mixin-Annotation-Processor)~~ (Not done yet)
