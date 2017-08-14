@@ -156,7 +156,7 @@ public void method() {
 
     // This statement will throw an AbstractMethodError at
     // runtime because setLevel(I) is not defined in the
-    // EntityPlayerClass or any of its superclasses.
+    // EntityPlayer class or any of its superclasses.
     lev.setLevel(10);
 } 
 ```
@@ -246,7 +246,7 @@ producing the following class hierarchy:
 
 ![Figure 9 - mixin hierarchy (before application)](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_8.png)
 
-**Figure 9 - class hierarchy (after application)**
+**Figure 9 - mixin hierarchy (before application)**
 
 Because our mixin class is `abstract`, this code will happily compile, however any runtime call to the `setLevel()` method will result in an `AbstractMethodError` as described above. We can fix this by defining the `setLevel()` method in the mixin itself:
 
@@ -268,9 +268,9 @@ public abstract class MixinEntityPlayer
 
 Now when the mixin is applied the new method will also be patched into the **target class**:
 
-![Figure 11 - adding a method to the mixin](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_10.png)
+![Figure 11 - class hierarchy (after application)](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/images/mixin_tut_10.png)
 
-**Figure 11 - adding a method to the mixin**
+**Figure 11 - class hierarchy (after application)**
 
 Our patched target class now fully implements all of the declared interfaces and we can see how easy it can be to add a new method to our target class. At the moment our new method doesn't actually do anything, we'll see how we can remedy this in the next section.
 
