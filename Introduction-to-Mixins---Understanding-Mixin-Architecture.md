@@ -1,6 +1,6 @@
 Before you start writing mixins, it is important to develop an understanding of the basic concepts that allow them to work. This section gives a brief introduction to these concepts. Even though you may be familiar with all of the information presented here I recommend at least skim reading the first 3 sections as they introduce the example case I will be using to demonstrate how mixins are applied, and some peculiar corners of Java and the JVM which are leveraged heavily in mixins.
 
-_**This is not a tutorial!** This introduction is not intended as a tutorial, for more details about mixin implementation consult the mixin example code in the [examples](https://github.com/SpongePowered/Mixin/tree/master/src/example/java/org/spongepowered) in the Sponge repository._
+_**This is not a tutorial!** This introduction is not intended as a tutorial, for more details about mixin implementation consult the mixin example code in the [examples](https://github.com/SpongePowered/SpongeCommon/tree/master/src/example/java/org/spongepowered) in the Sponge repository._
 
 > **NOTE**
 > 
