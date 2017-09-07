@@ -38,6 +38,7 @@ These pages provide additional information and talk about the development and pr
 
 * [About Hierarchy Validation in Mixins](https://github.com/SpongePowered/Mixin/wiki/About-Hierarchy-Validation-in-Mixins)
 * [PSA: Forward Compatibility Features in Mixin](https://github.com/SpongePowered/Mixin/wiki/PSA-Forward-Compatibility-Features-in-Mixin)
+* [Flippin' Mixins, how do they work?](https://github.com/SpongePowered/Mixin/wiki/Flippin'-Mixins,-how-do-they-work%3F) (Warning: Technical Article)
 * ~~[Injector Idioms](https://github.com/SpongePowered/Mixin/wiki/Injector-Idioms)~~
 * *More articles to come later*
 
