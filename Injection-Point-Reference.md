@@ -210,7 +210,7 @@
 ## BeforeConstant
 > ### Overview
 > <table> 
-> <tr><td nowrap><b>Short name</b></td><td><tt>NEW</tt></td></tr>
+> <tr><td nowrap><b>Short name</b></td><td><tt>CONSTANT</tt></td></tr>
 > <tr><td><b>Full name</b></td><td><tt>org.spongepowered.asm.mixin.injection.points.BeforeConstant</tt></td></tr>
 > <tr><td><b>Options</b></td><td>
 > <dl>
