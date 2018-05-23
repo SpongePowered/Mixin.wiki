@@ -71,7 +71,7 @@ In the normal course of things, our Mixin setup would only deal with classes loa
 * The transformer chain is complete
 * Game classes can be safely loaded
 
-This means that it's safe to load and transform game-class bytecode and apply our mixins, it is also safe to load the *class metadata* that we require in order to apply those mixins (remember from above that validation and pre-transformation of mixins happens in a single pass at startup). If we perform metadata generation too early (during the pre-init phase for example) then there is a chance that critical transformers may not have been registered! This will result in the mixin bytecode being imcomplete or invalid.
+This means that it's safe to load and transform game-class bytecode and apply our mixins, it is also safe to load the *class metadata* that we require in order to apply those mixins (remember from above that validation and pre-transformation of mixins happens in a single pass at startup). If we perform metadata generation too early (during the pre-init phase for example) then there is a chance that critical transformers may not have been registered! This will result in the mixin bytecode being incomplete or invalid.
 
 _So why bother with **pre-init** at all?_
 
