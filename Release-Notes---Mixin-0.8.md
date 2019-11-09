@@ -19,6 +19,15 @@ With ASM 6.2 comes the possibility of supporting Java 9 and partial support for 
 
 In order to preserve backwards compatibility with older platforms, Mixin will still run on ASM 5.x and this is achieved by detecting the ASM version at startup and gating unsupported functionality based on the detected version. This mechanism also provides a means for supporting future versions, so expect to see ASM 7.x support arrive in the not-too-distant future.
 
+## Toolchain and Environment Changes
+
+Mixin 0.8 adds support for ForgeGradle 3.0 used for Minecraft 1.13 and 1.14 modding, specifically adding support for the new TSRG mappings format. The old services are still available to maintain backwards compatibility with 1.12 and earlier. However note that for *MixinGradle*, the companion gradle plugin which makes using the mixin AP much easier, you need to update to **MixinGradle 0.7** in order to support ForgeGradle 3.0 and the new mappings type.
+
+Since *CoreMods* have changed significantly in Forge, Mixin now provides a new bootstrapping mechanism in the form of *Mixin Connectors*. Mixin Connectors replace the functionality which would have previously been the duty of your CoreMod class, with the exception of initialising mixin itself. Migrating CoreMod code to Mixin Connector for 1.14 requires 2 steps:
+
+* Create a class which implements [IMixinConnector](https://github.com/SpongePowered/Mixin/blob/master/src/main/java/org/spongepowered/asm/mixin/connect/IMixinConnector.java) and place your initialisation code *sans the call to `MixinBootstrap.init()`* in the `connect()` method.
+* Specify the name of your `IMixinConnector` class as the value for the `MixinConnector` key in your manifest
+
 ## Notable Bug Fixes
 
 If you're a long-time user of Mixin, then the more interesting changes are likely to be those with a smaller footprint but which nevertheless address some irritations, minor bugs and omissions with Mixin. Notable changes are as follows:
