@@ -21,12 +21,11 @@ Reading these topics in order is designed to provide an overview of Mixin capabi
 Once you know the basics, these topics provide information on more advanced mixin capabilities. You can read these topics in any order.
 
 * [Advanced Mixin Usage - Callback Injectors](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Callback-Injectors)
-* ~~[Advanced Mixin Usage - Capture Locals](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Capture-Locals)~~ (Not done yet)
 * ~~[Advanced Mixin Usage - Redirect Injectors](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Redirect-Injectors)~~ (Not done yet)
 * ~~[Advanced Mixin Usage - ModifyArg Injectors](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---ModifyArg-Injectors)~~ (Not done yet)
 * ~~[Advanced Mixin Usage - ModifyVariable Injectors](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---ModifyVariable-Injectors)~~ (Not done yet)
 * ~~[Advanced Mixin Usage - ModifyConstant Injectors](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---ModifyConstant-Injectors)~~ (Not done yet)
-* ~~[Advanced Mixin Usage - Rerouters](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Rerouters)~~ (Not done yet)
+* ~~[Advanced Mixin Usage - Capture Locals](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Capture-Locals)~~ (Not done yet)
 * ~~[Advanced Mixin Usage - Mixin Config Plugins](https://github.com/SpongePowered/Mixin/wiki/Advanced-Mixin-Usage---Mixin-Config-Plugins)~~ (Not done yet)
 
 <hr />
