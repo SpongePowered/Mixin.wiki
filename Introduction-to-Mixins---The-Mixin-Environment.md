@@ -96,42 +96,10 @@ The Mixin library includes a first-class tweaker which is designed to register a
 
 If mixing in to classes during **pre-init** is required, then usage of the first-class tweaker is recommended.
 
-### Bootstrapping mixins using an FML CoreMod
+### Mixins on Minecraft Forge
 
-> **NOTE: Bootstrapping mixins via a coremod in a production environment is not currently possible, to use mixins with Forge in release builds you must use the tweak method below.** However you may wish to load mixins in your development workspace, this is possible via a coremod but it will be necessary to use the tweaker for production environments:
+For information on getting a Minecraft Forge project set up to use Mixin in conjunction with the [MixinGradle](https://github.com/SpongePowered/MixinGradle) plugin see the main chapter [Mixins on Minecraft Forge](https://github.com/SpongePowered/Mixin/wiki/Mixins-on-Minecraft-Forge).
 
-To use a coremod to boostrap mixins within a devlopment environment:
+### Mixins on other platforms
 
-* In your coremod constructor, use the following commands to initialise the mixin environment and supply the name of your mixin config file:
-
-```java
-public MyCoreMod() {
-    // This statement must appear first, failing to include
-    // it will cause a runtime error
-    MixinBootstrap.init();
-    
-    // Retrieves the DEFAULT mixin environment and registers
-    // the config file
-    MixinEnvironment.getDefaultEnvironment()
-        .addConfiguration("mixins.mymod.json");
-}
-```
- 
-### Bootstrapping mixins via the first-class Tweaker
-
-The mixin library comes with a built-in first-class *Tweaker* which you can use by specifying the tweakclass in your mod jar's metadata. To do so simply specify the tweak class name and the name of your mixin configuration(s) as follows:
-
-    TweakClass: org.spongepowered.asm.launch.MixinTweaker
-    TweakOrder: 0
-    MixinConfigs: mixins.mymod.json
-
-The TweakOrder of `0` ensures that the mixin transformer is injected as early as possible.
-
-> **IMPORTANT NOTE:** In an FML environment, specifying a tweak usually precludes the ability to be a coremod. However, to work around this limitation the mixin tweaker reads the `FMLCorePlugin` entry from the jar manifest and will reflectively inject the coremod class into FML.
-
-The `MixinConfigs` value is a comma-separated list of configuration files to supply to the mixin subsystem.
-
-### Bootstrapping mixins using LiteLoader
-
-The mixin subsytem is automatically bootstrapped by liteloader. Simply add the `mixinConfigs` key to your `litemod.json` file. The `mixinConfigs` can be specified as a comma-separated list of configs, or as a regular JSON array of strings.
-
+For mixin use on other platforms please consult the platform documentation.
