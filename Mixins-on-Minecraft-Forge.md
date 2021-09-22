@@ -6,33 +6,15 @@ This guide asssumes that you have already created a **package** to contain your 
 
 We will make the following changes to the `build.gradle` in order to configure the project to be run in development, and to manage obfuscation
 
-1. Add the Sponge maven repository to our `buildscript` block to provide a source for **MixinGradle**.
-2. Add the [MixinGradle](https://github.com/SpongePowered/MixinGradle) plugin.
-3. Add the Mixin **Annotation Processor** dependency.
-4. Configure options for **MixinGradle** via the `mixin` closure.
+1. Add the [MixinGradle](https://github.com/SpongePowered/MixinGradle) plugin.
+2. Add the Mixin **Annotation Processor** dependency.
+3. Configure options for **MixinGradle** via the `mixin` closure.
 
 > For the purposes of this guide, I will assume that your mixin config is named `mixins.mymod.json` and the refmap is named `mixins.mymod.refmap.json` and that you are using only the `main` SourceSet.
 
-## Step 1 - Adding the Sponge maven repository
+## Step 1 - Adding the MixinGradle plugin
 
-[MixinGradle snapshots](https://jenkins.liteloader.com/job/MixinGradle/) are published to the [SpongePowered Maven Repository](https://repo.spongepowered.org/#browse/browse). We will need to add the [`maven-public`](https://repo.spongepowered.org/repository/maven-public/) repository to our **buildscript dependencies** so that gradle knows where to locate the plugin:
-
-Open your build.gradle and locate the `buildscript` block at the top of the file. Add the sponge repository below the Minecraft Forge repo as shown:
-
-```groovy
-buildscript {
-    repositories {
-        // These repositories are only for Gradle plugins, put any other repositories in the repository block further below
-        maven { url = 'https://maven.minecraftforge.net' }
-        // Sponge maven repo for MixinGradle:
-        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
-        mavenCentral()
-    }
-```
-
-## Step 2 - Adding the MixinGradle plugin
-
-Immediately below the `repositories` block inside the `buildscript` block is the `dependencies` block which specifies dependencies required by the build script itself (not the project). We will add the **MixinGradle** dependency to allow us to load the plugin:
+Open your build.gradle and locate the `buildscript` block at the top of the file. Immediately below the `repositories` block inside the `buildscript` block is the `dependencies` block which specifies dependencies required by the build script itself (not the project). We will add the **MixinGradle** dependency to allow us to load the plugin:
 
 ```groovy
 buildscript {
@@ -42,7 +24,7 @@ buildscript {
     dependencies {
         classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
         // MixinGradle:
-        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+        classpath 'org.spongepowered:mixingradle:0.7.+'
     }
 }
 ```
@@ -57,7 +39,7 @@ apply plugin: 'maven-publish'
 // MixinGradle:
 apply plugin: 'org.spongepowered.mixin'
 ```
-## Step 3 - Adding the Mixin Annotation Processor
+## Step 2 - Adding the Mixin Annotation Processor
 
 **MixinGradle**'s job is to *configure* the Mixin Annotation Processor (AP), however the AP is not applied automatically, we need to add it as a dependency. The AP dependency should be the same version or newer as the version used in your project (if you're not sure what version of Mixin you're using, see the section at the end of this guide).
 
@@ -78,7 +60,7 @@ dependencies {
 
 > Notice that the AP dependency has the additional *classifier* `processor`. This is a special fat jar which contains the upstream dependencies required by the Mixin AP so that you don't have to specify them all by hand.
 
-### Step 3.1 - If you have additional SourceSets containing mixins
+### Step 2.1 - If you have additional SourceSets containing mixins
 
 *If you only have one SourceSet `main`, you can skip this section.*
 
@@ -98,7 +80,7 @@ dependencies {
     apiAnnotationProcessor 'org.spongepowered:mixin:0.8.4:processor'
 ```
 
-## Step 4 - Configuring MixinGradle
+## Step 3 - Configuring MixinGradle
 
 **MixinGradle** provides an *extension* called `mixin` which allows us to configure the options for the plugin, **MixinGradle** will then apply these settings in the appropriate places. To configure the extension specify the extension name and a closure which will contain our settings. This can be placed anywhere in your build, but I recommend placing it after your `sourceSets` or `dependencies` blocks:
 
