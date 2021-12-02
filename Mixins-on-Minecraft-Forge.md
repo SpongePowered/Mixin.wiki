@@ -43,7 +43,7 @@ apply plugin: 'org.spongepowered.mixin'
 
 **MixinGradle**'s job is to *configure* the Mixin Annotation Processor (AP), however the AP is not applied automatically, we need to add it as a dependency. The AP dependency should be the same version or newer as the version used in your project (if you're not sure what version of Mixin you're using, see the section at the end of this guide).
 
-To add the Mixin AP dependency to your project locate the `dependencies` block for the project. **This is _not_ the `dependencies` block in the `buildscript` block at the top of your gradle file, but the larger `dependencies` block further down the file.** For the purposes of this guide we will assume that the version is `0.8.4` (the current release version at the time of writing).
+To add the Mixin AP dependency to your project locate the `dependencies` block for the project. **This is _not_ the `dependencies` block in the `buildscript` block at the top of your gradle file, but the larger `dependencies` block further down the file.** For the purposes of this guide we will assume that the version is `0.8.5` (the current release version at the time of writing).
 
 It should currently contain the `minecraft` dependency and a bunch of comments, as well as any other dependencies you've added manually. The AP configuration for `main` is called `annotationProcessor`. Add the Mixin AP dependency to the `dependencies` block:
 
@@ -55,7 +55,7 @@ dependencies {
     minecraft 'net.minecraftforge:forge:1.17.1-37.0.70'
 
     // Apply Mixin AP
-    annotationProcessor 'org.spongepowered:mixin:0.8.4:processor'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 ```
 
 > Notice that the AP dependency has the additional *classifier* `processor`. This is a special fat jar which contains the upstream dependencies required by the Mixin AP so that you don't have to specify them all by hand.
@@ -75,9 +75,9 @@ dependencies {
     // The userdev artifact is a special name and will get all sorts of transformations applied to it.
     minecraft 'net.minecraftforge:forge:1.17.1-37.0.70'
 
-    annotationProcessor 'org.spongepowered:mixin:0.8.4:processor'
-    clientAnnotationProcessor 'org.spongepowered:mixin:0.8.4:processor'
-    apiAnnotationProcessor 'org.spongepowered:mixin:0.8.4:processor'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    clientAnnotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    apiAnnotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 ```
 
 ## Step 3 - Configuring MixinGradle
