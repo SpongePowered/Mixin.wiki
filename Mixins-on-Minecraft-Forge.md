@@ -14,31 +14,23 @@ We will make the following changes to the `build.gradle` in order to configure t
 
 ## Step 1 - Adding the MixinGradle plugin
 
-Open your build.gradle and locate the `buildscript` block at the top of the file. Immediately below the `repositories` block inside the `buildscript` block is the `dependencies` block which specifies dependencies required by the build script itself (not the project). We will add the **MixinGradle** dependency to allow us to load the plugin:
+Open your build.gradle and locate the `plugins` block at the top of the file. The `plugins` block already contains the necessary plugins for the Forge MDK. We will add the **MixinGradle** plugin by adding the following line to end of the `plugins` block, before the closing curly brace:
 
 ```groovy
-buildscript {
-    repositories {
-       ...
-    }
-    dependencies {
-        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
-        // MixinGradle:
-        classpath 'org.spongepowered:mixingradle:0.7.+'
-    }
+id 'org.spongepowered:mixingradle' version '0.7.+'
+```
+
+The `plugins` block should now look like this:
+
+```groovy
+plugins {
+    id 'eclipse'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '5.1.+'
+    id 'org.spongepowered.mixin' version '0.7.+'
 }
 ```
 
-Now that the dependency is registered, we can apply the plugin to our build. Immediately below the `buildscript` block you will see that three plugins are already applied. We will add **MixinGradle** below the existing plugins:
-
-```groovy
-apply plugin: 'net.minecraftforge.gradle'
-// Only edit below this line, the above code adds and enables the necessary things for Forge to be setup.
-apply plugin: 'eclipse'
-apply plugin: 'maven-publish'
-// MixinGradle:
-apply plugin: 'org.spongepowered.mixin'
-```
 ## Step 2 - Adding the Mixin Annotation Processor
 
 **MixinGradle**'s job is to *configure* the Mixin Annotation Processor (AP), however the AP is not applied automatically, we need to add it as a dependency. The AP dependency should be the same version or newer as the version used in your project (if you're not sure what version of Mixin you're using, see the section at the end of this guide).
