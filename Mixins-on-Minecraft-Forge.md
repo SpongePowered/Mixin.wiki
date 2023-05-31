@@ -17,7 +17,7 @@ We will make the following changes to the `build.gradle` in order to configure t
 Open your build.gradle and locate the `plugins` block at the top of the file. The `plugins` block already contains the necessary plugins for the Forge MDK. We will add the **MixinGradle** plugin by adding the following line to end of the `plugins` block, before the closing curly brace:
 
 ```groovy
-id 'org.spongepowered:mixingradle' version '0.7.+'
+id 'org.spongepowered.mixin' version '0.7.+'
 ```
 
 The `plugins` block should now look like this:
